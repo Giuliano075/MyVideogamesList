@@ -32,12 +32,13 @@ public class CompanyService
     }
     public void ShowCompanies()
     {
-        foreach (var Company in _companies)
+        foreach (var company in _companies)
         {
-            Console.WriteLine($"ID: {Company.Id}");
-            Console.WriteLine($"Name: {Company.Name}");
-            Console.WriteLine($"CEO: {Company.Ceo}");
-            Console.WriteLine($"Foundation Year: {Company.FoundationYear}");
+            Console.WriteLine("----------------------------------");
+            Console.WriteLine($"ID: {company.Id}");
+            Console.WriteLine($"Name: {company.Name}");
+            Console.WriteLine($"CEO: {company.Ceo ?? "(unknown)"}");
+            Console.WriteLine($"Foundation Year: {company.FoundationYear}");
         }
     }
 }

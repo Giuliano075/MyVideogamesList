@@ -6,19 +6,12 @@ public class Company
     public string Name { get; set; }
     public string? Ceo 
     { 
-        get
+        get;
+        set
         {
-            if (string.IsNullOrWhiteSpace(Ceo))
-            {
-                field = null;
-                return field;
-            }
-            else
-            {
-                return field;
-            }
-        } 
-        set; 
+            field = (string.IsNullOrWhiteSpace(value)) ? null : value;
+
+        }
     }
     private int _foundationYear;
     public int FoundationYear
