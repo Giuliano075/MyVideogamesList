@@ -4,7 +4,22 @@ public class Company
 {
     public int Id { get; set; }
     public string Name { get; set; }
-    public string? Ceo { get; set; }
+    public string? Ceo 
+    { 
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Ceo))
+            {
+                field = null;
+                return field;
+            }
+            else
+            {
+                return field;
+            }
+        } 
+        set; 
+    }
     private int _foundationYear;
     public int FoundationYear
     {
@@ -25,9 +40,11 @@ public class Company
         }
     }
 
-    public Company(string name)
+    public Company(string name, string? ceo, int foundationYear)
     {
         Name = name;
+        Ceo = ceo;
+        FoundationYear = foundationYear;
     }
 
 }

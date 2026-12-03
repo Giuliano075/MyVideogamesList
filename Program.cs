@@ -1,19 +1,17 @@
 ﻿using System.Security.AccessControl;
 using MyVideogamesList.Models;
+using MyVideogamesList.Services;
 
-Company SantaMonica = new Company("Santa Monica");
-SantaMonica.Id = 1;
-SantaMonica.Ceo = "Yumi Yang";
-SantaMonica.FoundationYear = 1999;
-
-Company Sony = new Company("Sony Interactive Entertainment");
+Company TeamCherry = new Company("Team Cherry", "" ,2014);
+Company Sony = new Company("Sony Interactive Entertainment", "Hideaki Nishino", 1993);
+Company Nicalis = new Company("Nicalis", "     ",2007);
 
 Sony.Id = 2;
-Sony.Ceo = "Hideaki Nishino";
-Sony.FoundationYear = 1993;
 
-Videogame GodOfWar = new Videogame("God of War", SantaMonica, Sony);
+CompanyService CompServ = new CompanyService();
 
-Console.WriteLine($"Game: {GodOfWar.Title}");
-Console.WriteLine($"Developer: {GodOfWar.Developer.Name}");
-Console.WriteLine($"Publisher: {GodOfWar.Publisher.Name}");
+CompServ.AddCompany(Sony);
+CompServ.AddCompany(TeamCherry);
+CompServ.AddCompany(Nicalis);
+
+CompServ.ShowCompanies();
