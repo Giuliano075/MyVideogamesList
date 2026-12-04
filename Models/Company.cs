@@ -10,7 +10,6 @@ public class Company
         set
         {
             field = (string.IsNullOrWhiteSpace(value)) ? null : value;
-
         }
     }
     private int _foundationYear;
