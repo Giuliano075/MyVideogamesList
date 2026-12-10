@@ -1,3 +1,4 @@
+using System.Transactions;
 using MyVideogamesList.Models;
 
 namespace MyVideogamesList.Services;
@@ -5,29 +6,60 @@ namespace MyVideogamesList.Services;
 public class UserGameEntryService
 {
     private readonly List<UserGameEntry> _gameEntries = new();
-    public bool HasGameEntry(UserGameEntry gameEntry)
+    public bool ExistsGameEntry(UserGameEntry gameEntry)
     {
-        for (int i = 0; i < _gameEntries.Count; i++)
-        {
-            if (gameEntry.GameEntry == _gameEntries[i].GameEntry && gameEntry.UserEntry == _gameEntries[i].UserEntry)
-            {
-                return true;
-            }
-        }
-        return false;
+        return (FindUserGameMatch(gameEntry.UserEntry, gameEntry.GameEntry) != null);
     }
 
     public void AddGameEntry(UserGameEntry gameEntry)
     {
-        bool foundGameEntry = HasGameEntry(gameEntry);
-        if (!foundGameEntry)
+        if (!ExistsGameEntry(gameEntry))
         {
             _gameEntries.Add(gameEntry);
-            Console.WriteLine($"{gameEntry.GameEntry} was added to the list.");
+            Console.WriteLine($"{gameEntry.GameEntry.Title} was added to the list.");
         }
         else
         {
-            Console.WriteLine($"{gameEntry.GameEntry} is already on your list.");
+            Console.WriteLine($"{gameEntry.GameEntry.Title} is already on your list.");
         }
     }
+
+    public void DeleteGameEntry(UserGameEntry gameEntry)
+    {
+        UserGameEntry? storedEntry = FindUserGameMatch(gameEntry.UserEntry, gameEntry.GameEntry);
+    
+        if (storedEntry != null)
+        {
+            _gameEntries.Remove(storedEntry);
+            Console.WriteLine($"{gameEntry.GameEntry.Title} was deleted from the list.");
+        }
+        else
+        {
+            Console.WriteLine($"{gameEntry.GameEntry.Title} is not on your list.");
+        }
+    }
+    public Videogame? FindById(Videogame game)
+    {
+        foreach (var gameTitle in _gameEntries)
+        {
+            if (gameTitle.GameEntry.Id == game.Id)
+            {
+                return gameTitle.GameEntry;
+            }
+        }
+        return null;
+    }
+
+    private UserGameEntry? FindUserGameMatch(User user, Videogame game)
+    {
+        foreach (UserGameEntry entry in _gameEntries)
+        {
+            if (entry.GameEntry == game && entry.UserEntry == user)
+            {
+                return entry;
+            }
+        }
+        return null;
+    }
+
 }
