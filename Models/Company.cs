@@ -12,31 +12,29 @@ public class Company
             field = (string.IsNullOrWhiteSpace(value)) ? null : value;
         }
     }
-    private int _foundationYear;
-    public int FoundationYear
+    public DateOnly FoundationDate
     {
-        get
-        {
-            return _foundationYear;
-        }
+        get;
         set
         {
-            if (value > DateTime.Now.Year)
+            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+            if (value > today)
             {
-                throw new ArgumentOutOfRangeException(nameof(value),"Foundation Year cannot be bigger than the current year");
+                throw new ArgumentOutOfRangeException(nameof(value),"The Foundation Date cannot be a future date.");
             }
             else
             {
-                _foundationYear = value;
+                field = value;
             }
         }
     }
 
-    public Company(string name, string? ceo, int foundationYear)
+    public Company(int id, string name, string? ceo, DateOnly foundationDate)
     {
+        Id = id;
         Name = name;
         Ceo = ceo;
-        FoundationYear = foundationYear;
+        FoundationDate = foundationDate;
     }
 
 }
