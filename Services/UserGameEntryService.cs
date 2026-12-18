@@ -6,51 +6,37 @@ namespace MyVideogamesList.Services;
 public class UserGameEntryService
 {
     private readonly List<UserGameEntry> _gameEntries = new();
-    public bool ExistsGameEntry(UserGameEntry gameEntry)
+    public bool ExistsGameEntry(UserGameEntry entry)
     {
-        return (FindUserGameMatch(gameEntry.UserEntry, gameEntry.GameEntry) != null);
+        return (FindUserGameMatch(entry.UserEntry, entry.GameEntry) != null);
     }
 
-    public void AddGameEntry(UserGameEntry gameEntry)
+    public void AddGameEntry(UserGameEntry entry)
     {
-        if (!ExistsGameEntry(gameEntry))
+        if (!ExistsGameEntry(entry))
         {
-            _gameEntries.Add(gameEntry);
-            Console.WriteLine($"{gameEntry.GameEntry.Title} was added to the list.");
+            _gameEntries.Add(entry);
         }
         else
         {
-            Console.WriteLine($"{gameEntry.GameEntry.Title} is already on your list.");
+            throw new ArgumentException($"{entry.GameEntry.Title} is already on your list.", nameof(entry));
         }
     }
 
-    public void DeleteGameEntry(UserGameEntry gameEntry)
+    public void DeleteGameEntry(UserGameEntry entry)
     {
-        UserGameEntry? storedEntry = FindUserGameMatch(gameEntry.UserEntry, gameEntry.GameEntry);
+        UserGameEntry? storedEntry = FindUserGameMatch(entry.UserEntry, entry.GameEntry);
     
         if (storedEntry != null)
         {
             _gameEntries.Remove(storedEntry);
-            Console.WriteLine($"{gameEntry.GameEntry.Title} was deleted from the list.");
         }
         else
         {
-            Console.WriteLine($"{gameEntry.GameEntry.Title} is not on your list.");
+            throw new ArgumentException($"{entry.GameEntry.Title} is not on the list.", nameof(entry));
         }
     }
-    public Videogame? FindById(Videogame game)
-    {
-        foreach (var gameTitle in _gameEntries)
-        {
-            if (gameTitle.GameEntry.Id == game.Id)
-            {
-                return gameTitle.GameEntry;
-            }
-        }
-        return null;
-    }
-
-    private UserGameEntry? FindUserGameMatch(User user, Videogame game)
+    public UserGameEntry? FindUserGameMatch(User user, Videogame game)
     {
         foreach (UserGameEntry entry in _gameEntries)
         {

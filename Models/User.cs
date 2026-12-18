@@ -3,48 +3,35 @@ namespace MyVideogamesList.Models;
 
 public class User
 {
-    private string _username = null!;
     public string Username 
     { 
-        get
-        {
-            return _username;
-        }
-
+        get;
         set
         {
             if(string.IsNullOrWhiteSpace(value))
             {
                 throw new ArgumentException("Username cannot be an empty string");
             }
-            _username = value;
+            field = value;
         } 
     }
     public string PasswordHash { get; set; }
-    private string _email = null!;
     public string Email
     {
-        get
-        {
-            return _email;
-        }
+        get;
         set
         {
             if (string.IsNullOrWhiteSpace(value) || !new EmailAddressAttribute().IsValid(value))
             {
                 throw new ArgumentException("Email format is not valid", nameof(value));
             }
-            _email = value;
+            field = value;
         }
     }
     public string? RealName {get; set;}
-    private DateOnly? _birthday;
     public DateOnly? Birthday
     {
-        get
-        {
-            return _birthday;
-        }
+        get;
         set
         {
             DateOnly today = DateOnly.FromDateTime(DateTime.Today);
@@ -54,7 +41,7 @@ public class User
             }
             else
             {
-                _birthday = value;
+                field = value;
             }
         }
     }

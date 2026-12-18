@@ -18,10 +18,8 @@ public class Videogame
     public bool IsEarlyAccess { get; set; }
     public List<string> Genres { get; set; } = new();
     public List<string> Platforms { get; set; } = new();
-    public VideogameType Type { get; set; }
-    public Videogame? BaseGame { get; set; }
-
-
+    public VideogameType GameType { get; set; }
+    public Videogame? ParentGame { get; set; }
 
     public Videogame(string title, Company developer, Company publisher, decimal price)
     {

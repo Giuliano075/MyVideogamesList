@@ -8,11 +8,11 @@ public class CompanyService
     private readonly List<Company> _companies = new();
     public Company? SearchCompany(Company comp)
     {
-        for(int i = 0; i < _companies.Count; i++)
+        foreach(var compIndex in _companies)
         {
-            if(comp.Name == _companies[i].Name)
+            if(compIndex.Name == comp.Name)
             {
-                return _companies[i];
+                return compIndex;
             }
         }
         return null;
@@ -23,22 +23,14 @@ public class CompanyService
         if (foundCompany == null)
         {
             _companies.Add(comp);
-            Console.WriteLine($"{comp.Name} was added to the list.");
         }
         else
         {
-            Console.WriteLine($"{comp.Name} is already in the companies list.");
+            throw new ArgumentException($"{comp.Name} is already in the companies list.", nameof(comp));
         }
     }
-    public void ShowCompanies()
+    public List<Company> ListCompanies()
     {
-        foreach (var company in _companies)
-        {
-            Console.WriteLine("----------------------------------");
-            Console.WriteLine($"ID: {company.Id}");
-            Console.WriteLine($"Name: {company.Name}");
-            Console.WriteLine($"CEO: {company.Ceo ?? "(unknown)"}");
-            Console.WriteLine($"Foundation Year: {company.FoundationYear}");
-        }
+        return new List<Company>(_companies);
     }
 }
